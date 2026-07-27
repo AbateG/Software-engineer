@@ -1,0 +1,773 @@
+{
+  "track": "software-engineering",
+  "title": "Software Engineering — De Cero a Avanzado",
+  "stages": [
+    {
+      "id": "s1",
+      "title": "1. Fundamentos",
+      "description": "Cómo funcionan las computadoras, la línea de comandos y control de versiones.",
+      "lessons": [
+        {
+          "id": "s1l1",
+          "title": "¿Cómo funciona una computadora?",
+          "subtitle": "Hardware, binario y cómo se ejecuta el código",
+          "theory": "<h3>Las piezas básicas</h3><p>Toda computadora tiene cuatro componentes esenciales: la <strong>CPU</strong> (procesador, ejecuta instrucciones), la <strong>RAM</strong> (memoria temporal, se borra al apagar), el <strong>almacenamiento</strong> (disco duro o SSD, persiste los datos) y los <strong>dispositivos de entrada/salida</strong>.</p><p>Toda la información dentro de la computadora se representa en <strong>binario</strong>: solo ceros y unos. Un <code>bit</code> es un 0 o un 1. Un <code>byte</code> son 8 bits.</p><p>Ejemplo: la letra <code>A</code> se representa como <code>01000001</code> en código ASCII/binario.</p><h3>¿Qué hace el código?</h3><p>El código que escribimos (Python, JavaScript, etc.) se traduce — por un compilador o intérprete — a instrucciones que la CPU entiende, llamadas <em>código máquina</em>.</p>",
+          "exercises": [
+            {
+              "id": "s1l1e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál componente pierde su contenido al apagar la computadora?",
+              "options": ["CPU", "RAM", "Disco duro / SSD", "Teclado"],
+              "answerIndex": 1,
+              "explanation": "La RAM es memoria volátil: se borra al apagar el equipo. El almacenamiento (SSD/HDD) es persistente."
+            },
+            {
+              "id": "s1l1e2",
+              "type": "fill-blank",
+              "question": "Un byte está compuesto por ____ bits.",
+              "answer": "8",
+              "explanation": "8 bits = 1 byte. Es la unidad básica para representar caracteres y números pequeños."
+            }
+          ]
+        },
+        {
+          "id": "s1l2",
+          "title": "La línea de comandos (CLI)",
+          "subtitle": "Navegar el sistema de archivos sin mouse",
+          "theory": "<h3>¿Por qué usar la terminal?</h3><p>La terminal (o línea de comandos) permite controlar la computadora escribiendo instrucciones en texto. Es más rápida, más precisa y es la herramienta principal de cualquier ingeniero de software.</p><h3>Comandos esenciales</h3><pre>pwd        # muestra la carpeta actual\nls         # lista archivos y carpetas (dir en Windows)\ncd carpeta # entra a una carpeta\ncd ..      # sube un nivel\nmkdir x    # crea una carpeta llamada x\ntouch a.txt # crea un archivo vacío\nrm a.txt   # elimina un archivo</pre><p>Practica estos comandos en tu propia terminal (Terminal en Mac/Linux, o Git Bash / PowerShell en Windows).</p>",
+          "exercises": [
+            {
+              "id": "s1l2e1",
+              "type": "multiple-choice",
+              "question": "¿Qué comando usarías para ver en qué carpeta estás actualmente?",
+              "options": ["ls", "cd", "pwd", "mkdir"],
+              "answerIndex": 2,
+              "explanation": "pwd significa 'print working directory' — muestra la ruta de la carpeta actual."
+            },
+            {
+              "id": "s1l2e2",
+              "type": "fill-blank",
+              "question": "El comando ____ crea una nueva carpeta.",
+              "answer": "mkdir",
+              "explanation": "mkdir significa 'make directory'."
+            }
+          ]
+        },
+        {
+          "id": "s1l3",
+          "title": "Control de versiones con Git",
+          "subtitle": "Guardar el historial de tu código",
+          "theory": "<h3>¿Qué es Git?</h3><p>Git es un sistema que guarda el historial completo de cambios en tu código, permitiéndote volver atrás, comparar versiones y colaborar con otros sin sobrescribir el trabajo de nadie.</p><h3>Flujo básico</h3><pre>git init                 # inicia un repositorio\ngit add archivo.py       # prepara un cambio\ngit commit -m \"mensaje\"  # guarda el cambio con un mensaje\ngit log                  # muestra el historial\ngit status               # muestra qué ha cambiado</pre><p>Cada <code>commit</code> es una fotografía del proyecto en ese momento. GitHub es un servicio en la nube para alojar repositorios Git y colaborar.</p>",
+          "exercises": [
+            {
+              "id": "s1l3e1",
+              "type": "multiple-choice",
+              "question": "¿Qué comando guarda permanentemente un cambio preparado en el historial?",
+              "options": ["git add", "git commit", "git status", "git init"],
+              "answerIndex": 1,
+              "explanation": "git commit crea una nueva entrada permanente en el historial con los cambios que fueron preparados con git add."
+            },
+            {
+              "id": "s1l3e2",
+              "type": "fill-blank",
+              "question": "El comando git ____ muestra qué archivos han cambiado.",
+              "answer": "status",
+              "explanation": "git status es el comando de diagnóstico más usado en Git."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "2. Fundamentos de Programación",
+      "description": "Variables, control de flujo, funciones — en Python.",
+      "lessons": [
+        {
+          "id": "s2l1",
+          "title": "Variables y tipos de datos",
+          "subtitle": "La memoria con nombre",
+          "theory": "<h3>¿Qué es una variable?</h3><p>Una variable es un nombre que apunta a un valor guardado en memoria. En Python no declaras el tipo explícitamente — se infiere del valor.</p><pre>edad = 28            # int (entero)\nprecio = 19.99        # float (decimal)\nnombre = \"Daniel\"     # str (texto)\nactivo = True          # bool (verdadero/falso)</pre><h3>Tipos básicos</h3><ul><li><code>int</code>: números enteros (1, -5, 1000)</li><li><code>float</code>: números decimales (3.14, -0.5)</li><li><code>str</code>: cadenas de texto, entre comillas</li><li><code>bool</code>: True o False</li></ul><p>Puedes verificar el tipo de cualquier variable con <code>type(variable)</code>.</p>",
+          "exercises": [
+            {
+              "id": "s2l1e1",
+              "type": "multiple-choice",
+              "question": "¿Qué tipo de dato es el resultado de: edad = 28 ?",
+              "options": ["str", "int", "float", "bool"],
+              "answerIndex": 1,
+              "explanation": "28 es un número entero, por lo tanto su tipo es int."
+            },
+            {
+              "id": "s2l1e2",
+              "type": "fill-blank",
+              "question": "La función ____() te permite ver el tipo de una variable en Python.",
+              "answer": "type",
+              "explanation": "type(variable) devuelve la clase/tipo del valor, por ejemplo <class 'int'>."
+            }
+          ]
+        },
+        {
+          "id": "s2l2",
+          "title": "Operadores y expresiones",
+          "subtitle": "Aritmética, comparación y lógica",
+          "theory": "<h3>Operadores aritméticos</h3><pre>suma = 5 + 3        # 8\nresta = 5 - 3       # 2\nmult  = 5 * 3       # 15\ndiv   = 5 / 3       # 1.666... (división real)\ndiv_entera = 5 // 3 # 1 (división entera)\nresto = 5 % 3       # 2 (módulo/residuo)\npot   = 5 ** 2      # 25 (potencia)</pre><h3>Operadores de comparación</h3><pre>5 == 5   # True (igualdad)\n5 != 3   # True (diferente)\n5 > 3    # True\n5 <= 3   # False</pre><h3>Operadores lógicos</h3><pre>True and False   # False\nTrue or False    # True\nnot True         # False</pre>",
+          "exercises": [
+            {
+              "id": "s2l2e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál es el resultado de: 7 % 2 ?",
+              "options": ["3.5", "1", "0", "3"],
+              "answerIndex": 1,
+              "explanation": "% devuelve el residuo de la división. 7 dividido entre 2 es 3 con residuo 1."
+            },
+            {
+              "id": "s2l2e2",
+              "type": "fill-blank",
+              "question": "El operador ____ realiza división entera (sin decimales) en Python.",
+              "answer": "//",
+              "explanation": "// trunca el resultado a un entero, descartando la parte decimal."
+            }
+          ]
+        },
+        {
+          "id": "s2l3",
+          "title": "Estructuras de control: if / else",
+          "subtitle": "Tomar decisiones en el código",
+          "theory": "<h3>Condicionales</h3><p>El código normalmente se ejecuta línea por línea, pero con <code>if</code> podemos ejecutar bloques distintos según una condición.</p><pre>edad = 20\nif edad >= 18:\n    print(\"Eres mayor de edad\")\nelif edad >= 13:\n    print(\"Eres adolescente\")\nelse:\n    print(\"Eres niño\")</pre><p>Nota: Python usa <strong>indentación</strong> (espacios) para definir bloques de código, no llaves <code>{}</code> como otros lenguajes. Esto es obligatorio, no solo estético.</p>",
+          "exercises": [
+            {
+              "id": "s2l3e1",
+              "type": "multiple-choice",
+              "question": "Si edad = 15, ¿qué imprime el ejemplo del bloque de teoría?",
+              "options": ["Eres mayor de edad", "Eres adolescente", "Eres niño", "Error"],
+              "answerIndex": 1,
+              "explanation": "15 no cumple >= 18, pero sí cumple >= 13, así que entra al bloque elif."
+            },
+            {
+              "id": "s2l3e2",
+              "type": "fill-blank",
+              "question": "Python usa ____ (espacios) en vez de llaves para definir bloques de código.",
+              "answer": "indentacion",
+              "explanation": "La indentación consistente es obligatoria en Python; un error de espaciado causa IndentationError."
+            }
+          ]
+        },
+        {
+          "id": "s2l4",
+          "title": "Bucles: for y while",
+          "subtitle": "Repetir acciones",
+          "theory": "<h3>El bucle for</h3><p>Recorre una secuencia (lista, rango, texto) elemento por elemento.</p><pre>for i in range(5):\n    print(i)   # imprime 0,1,2,3,4\n\nfrutas = [\"manzana\", \"pera\", \"uva\"]\nfor fruta in frutas:\n    print(fruta)</pre><h3>El bucle while</h3><p>Repite mientras una condición sea verdadera.</p><pre>contador = 0\nwhile contador < 3:\n    print(contador)\n    contador += 1</pre><p><strong>Cuidado:</strong> si la condición nunca se vuelve falsa, tienes un bucle infinito.</p>",
+          "exercises": [
+            {
+              "id": "s2l4e1",
+              "type": "multiple-choice",
+              "question": "¿Cuántas veces imprime 'Hola' este código: for i in range(4): print('Hola') ?",
+              "options": ["3", "4", "5", "Infinitas"],
+              "answerIndex": 1,
+              "explanation": "range(4) genera 0,1,2,3 — 4 valores, entonces el bloque se ejecuta 4 veces."
+            },
+            {
+              "id": "s2l4e2",
+              "type": "fill-blank",
+              "question": "Un bucle while que nunca cumple su condición de salida se llama bucle ____.",
+              "answer": "infinito",
+              "explanation": "Un bucle infinito ocurre cuando la condición de while nunca se vuelve False."
+            }
+          ]
+        },
+        {
+          "id": "s2l5",
+          "title": "Funciones",
+          "subtitle": "Reutilizar código con nombre",
+          "theory": "<h3>¿Qué es una función?</h3><p>Un bloque de código reutilizable que recibe entradas (parámetros) y puede devolver una salida (return).</p><pre>def sumar(a, b):\n    return a + b\n\nresultado = sumar(3, 4)  # 7\nprint(resultado)</pre><h3>Parámetros por defecto</h3><pre>def saludar(nombre=\"amigo\"):\n    return f\"Hola, {nombre}!\"\n\nsaludar()          # \"Hola, amigo!\"\nsaludar(\"Daniel\")  # \"Hola, Daniel!\"</pre><h3>¿Por qué usar funciones?</h3><p>Evitan repetir código, hacen el programa más legible y permiten probar partes pequeñas de forma aislada — la base de código mantenible.</p>",
+          "exercises": [
+            {
+              "id": "s2l5e1",
+              "type": "multiple-choice",
+              "question": "¿Qué palabra clave se usa para devolver un valor desde una función en Python?",
+              "options": ["print", "return", "def", "output"],
+              "answerIndex": 1,
+              "explanation": "return especifica el valor de salida de la función y termina su ejecución."
+            },
+            {
+              "id": "s2l5e2",
+              "type": "fill-blank",
+              "question": "La palabra clave ____ se usa para definir una función en Python.",
+              "answer": "def",
+              "explanation": "def nombre_funcion(parametros): abre la definición de una función."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "3. Estructuras de Datos y Algoritmos",
+      "description": "Arrays, listas, árboles, grafos, ordenamiento, complejidad (Big-O).",
+      "lessons": [
+        {
+          "id": "s3l1",
+          "title": "Complejidad y notación Big-O",
+          "subtitle": "Medir qué tan rápido (o lento) es un algoritmo",
+          "theory": "<h3>¿Por qué medir la eficiencia?</h3><p>Un mismo problema puede resolverse de muchas formas, pero no todas escalan igual. La notación <strong>Big-O</strong> describe cómo crece el tiempo (o memoria) de un algoritmo a medida que crece el tamaño de la entrada <code>n</code>.</p><h3>Complejidades comunes (de mejor a peor)</h3><ul><li><code>O(1)</code> — constante: acceder a un elemento de un array por índice</li><li><code>O(log n)</code> — logarítmica: búsqueda binaria</li><li><code>O(n)</code> — lineal: recorrer una lista una vez</li><li><code>O(n log n)</code> — la mayoría de algoritmos de ordenamiento eficientes</li><li><code>O(n²)</code> — cuadrática: bucles anidados sobre la misma lista</li><li><code>O(2ⁿ)</code> — exponencial: fuerza bruta sobre subconjuntos</li></ul><p>Ejemplo: buscar un elemento en una lista sin ordenar es O(n) porque en el peor caso revisas todos los elementos.</p>",
+          "exercises": [
+            {
+              "id": "s3l1e1",
+              "type": "multiple-choice",
+              "question": "Recorrer una lista de n elementos una sola vez con un for tiene complejidad:",
+              "options": ["O(1)", "O(n)", "O(n²)", "O(log n)"],
+              "answerIndex": 1,
+              "explanation": "Un solo bucle que recorre todos los n elementos una vez es O(n), lineal."
+            },
+            {
+              "id": "s3l1e2",
+              "type": "fill-blank",
+              "question": "Dos bucles for anidados sobre la misma lista de n elementos suelen tener complejidad O(n____).",
+              "answer": "2",
+              "explanation": "Bucles anidados sobre la misma entrada dan O(n²), cuadrática — común en algoritmos de ordenamiento simples como bubble sort."
+            }
+          ]
+        },
+        {
+          "id": "s3l2",
+          "title": "Arrays y listas enlazadas",
+          "subtitle": "Las estructuras lineales fundamentales",
+          "theory": "<h3>Arrays (listas en Python)</h3><p>Un array guarda elementos en posiciones contiguas de memoria, permitiendo acceso directo por índice en O(1).</p><pre>lista = [10, 20, 30]\nprint(lista[1])       # 20 — acceso O(1)\nlista.append(40)      # agregar al final, O(1) amortizado\nlista.insert(0, 5)    # insertar al inicio, O(n) — desplaza todo</pre><h3>Listas enlazadas</h3><p>Cada elemento (nodo) guarda su valor y una referencia al siguiente nodo. Insertar al inicio es O(1), pero acceder por índice es O(n) porque hay que recorrer nodo por nodo.</p><pre>class Nodo:\n    def __init__(self, valor):\n        self.valor = valor\n        self.siguiente = None</pre><p><strong>Cuándo usar cada una:</strong> arrays cuando accedes mucho por índice; listas enlazadas cuando insertas/eliminas mucho al inicio.</p>",
+          "exercises": [
+            {
+              "id": "s3l2e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál es la ventaja principal de un array sobre una lista enlazada?",
+              "options": ["Inserción al inicio más rápida", "Acceso directo por índice en O(1)", "Usa menos memoria siempre", "No tiene tamaño fijo"],
+              "answerIndex": 1,
+              "explanation": "Los arrays permiten acceso directo O(1) por índice gracias a la memoria contigua; las listas enlazadas requieren recorrer nodo por nodo, O(n)."
+            },
+            {
+              "id": "s3l2e2",
+              "type": "fill-blank",
+              "question": "En una lista enlazada, cada nodo guarda su valor y una referencia al ____ nodo.",
+              "answer": "siguiente",
+              "explanation": "Esa referencia (puntero) es lo que conecta los nodos entre sí para formar la cadena."
+            }
+          ]
+        },
+        {
+          "id": "s3l3",
+          "title": "Pilas y colas (Stacks & Queues)",
+          "subtitle": "Orden de acceso: LIFO vs FIFO",
+          "theory": "<h3>Pila (Stack) — LIFO</h3><p>'Último en entrar, primero en salir'. Piensa en una pila de platos: solo puedes quitar el de arriba.</p><pre>pila = []\npila.append(1)   # push\npila.append(2)\npila.append(3)\ntope = pila.pop()  # 3 — el último que entró</pre><p>Uso real: el botón 'atrás' del navegador, deshacer (Ctrl+Z), la pila de llamadas de funciones.</p><h3>Cola (Queue) — FIFO</h3><p>'Primero en entrar, primero en salir'. Como una fila de banco.</p><pre>from collections import deque\ncola = deque()\ncola.append(1)      # encolar\ncola.append(2)\nprimero = cola.popleft()  # 1 — el primero que entró</pre><p>Uso real: procesar tareas en orden de llegada, colas de impresión, algoritmos de recorrido en anchura (BFS).</p>",
+          "exercises": [
+            {
+              "id": "s3l3e1",
+              "type": "multiple-choice",
+              "question": "¿Qué estructura sigue el orden 'primero en entrar, primero en salir'?",
+              "options": ["Pila (Stack)", "Cola (Queue)", "Árbol", "Grafo"],
+              "answerIndex": 1,
+              "explanation": "FIFO (First In, First Out) describe exactamente el comportamiento de una cola."
+            },
+            {
+              "id": "s3l3e2",
+              "type": "fill-blank",
+              "question": "El método .____() en una lista de Python elimina y devuelve el último elemento (comportamiento de pila).",
+              "answer": "pop",
+              "explanation": "lista.pop() sin argumentos remueve el último elemento, ideal para simular una pila (LIFO)."
+            }
+          ]
+        },
+        {
+          "id": "s3l4",
+          "title": "Árboles binarios",
+          "subtitle": "Estructuras jerárquicas",
+          "theory": "<h3>¿Qué es un árbol?</h3><p>Una estructura jerárquica donde cada nodo tiene un valor y referencias a nodos 'hijos'. Un <strong>árbol binario</strong> limita a cada nodo a máximo dos hijos: izquierdo y derecho.</p><pre>class NodoArbol:\n    def __init__(self, valor):\n        self.valor = valor\n        self.izquierda = None\n        self.derecha = None</pre><h3>Árbol Binario de Búsqueda (BST)</h3><p>Regla: todo valor a la izquierda es menor, todo valor a la derecha es mayor que el nodo actual. Esto permite búsquedas en O(log n) en promedio, mucho más rápido que O(n) en una lista.</p><h3>Recorridos</h3><ul><li><strong>In-order</strong> (izquierda, nodo, derecha): visita los valores en orden ascendente en un BST</li><li><strong>Pre-order</strong> (nodo, izquierda, derecha): útil para copiar el árbol</li><li><strong>Post-order</strong> (izquierda, derecha, nodo): útil para eliminar el árbol</li></ul>",
+          "exercises": [
+            {
+              "id": "s3l4e1",
+              "type": "multiple-choice",
+              "question": "En un Árbol Binario de Búsqueda (BST), ¿dónde se ubican los valores menores al nodo actual?",
+              "options": ["A la derecha", "A la izquierda", "Arriba", "No importa"],
+              "answerIndex": 1,
+              "explanation": "Por definición de un BST, todo valor menor que el nodo actual se guarda en el subárbol izquierdo."
+            },
+            {
+              "id": "s3l4e2",
+              "type": "fill-blank",
+              "question": "Buscar un valor en un BST balanceado tiene complejidad promedio O(log ____).",
+              "answer": "n",
+              "explanation": "Cada comparación descarta la mitad del árbol restante, dando complejidad logarítmica O(log n)."
+            }
+          ]
+        },
+        {
+          "id": "s3l5",
+          "title": "Grafos",
+          "subtitle": "Modelar relaciones y conexiones",
+          "theory": "<h3>¿Qué es un grafo?</h3><p>Un conjunto de nodos (vértices) conectados por aristas (edges). Modela redes: amistades en redes sociales, calles de una ciudad, páginas web enlazadas entre sí.</p><h3>Representación común: lista de adyacencia</h3><pre>grafo = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"A\", \"D\"],\n    \"C\": [\"A\"],\n    \"D\": [\"B\"]\n}</pre><h3>Recorrido en anchura (BFS)</h3><p>Explora nivel por nivel usando una cola (FIFO). Encuentra el camino más corto en grafos sin peso.</p><h3>Recorrido en profundidad (DFS)</h3><p>Explora lo más profundo posible antes de retroceder, usando una pila (o recursión).</p><p>Los grafos pueden ser <strong>dirigidos</strong> (A→B no implica B→A, como seguir en Twitter) o <strong>no dirigidos</strong> (A-B es mutuo, como amistad en Facebook).</p>",
+          "exercises": [
+            {
+              "id": "s3l5e1",
+              "type": "multiple-choice",
+              "question": "¿Qué estructura de datos usa BFS (recorrido en anchura) internamente?",
+              "options": ["Pila (Stack)", "Cola (Queue)", "Árbol binario", "Diccionario"],
+              "answerIndex": 1,
+              "explanation": "BFS visita nivel por nivel usando una cola: procesa el nodo más antiguo en espera antes de agregar nuevos vecinos."
+            },
+            {
+              "id": "s3l5e2",
+              "type": "fill-blank",
+              "question": "Un grafo donde las conexiones tienen una dirección específica (A→B no implica B→A) se llama grafo ____.",
+              "answer": "dirigido",
+              "explanation": "En un grafo dirigido las aristas tienen sentido; en uno no dirigido, la conexión es siempre mutua."
+            }
+          ]
+        },
+        {
+          "id": "s3l6",
+          "title": "Algoritmos de ordenamiento",
+          "subtitle": "Bubble sort, merge sort y cuándo usarlos",
+          "theory": "<h3>Bubble Sort — O(n²)</h3><p>Compara elementos adyacentes y los intercambia si están en el orden incorrecto, repitiendo hasta que todo esté ordenado. Simple pero ineficiente para listas grandes.</p><pre>def bubble_sort(lista):\n    n = len(lista)\n    for i in range(n):\n        for j in range(n - i - 1):\n            if lista[j] > lista[j + 1]:\n                lista[j], lista[j + 1] = lista[j + 1], lista[j]\n    return lista</pre><h3>Merge Sort — O(n log n)</h3><p>Divide la lista a la mitad recursivamente hasta tener elementos individuales, luego los combina (merge) en orden. Mucho más eficiente para listas grandes.</p><p><strong>Estrategia 'divide y vencerás':</strong> es la base de merge sort, quick sort, y muchos algoritmos avanzados — dividir el problema, resolver las partes pequeñas, combinar resultados.</p><p>En la práctica, Python ya incluye <code>sorted()</code> y <code>.sort()</code>, que usan Timsort (híbrido optimizado), O(n log n).</p>",
+          "exercises": [
+            {
+              "id": "s3l6e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál es la complejidad de Merge Sort en el peor caso?",
+              "options": ["O(n)", "O(n log n)", "O(n²)", "O(1)"],
+              "answerIndex": 1,
+              "explanation": "Merge sort divide el problema en log n niveles y combina en O(n) por nivel, dando O(n log n) total."
+            },
+            {
+              "id": "s3l6e2",
+              "type": "fill-blank",
+              "question": "La estrategia de dividir un problema en partes pequeñas y combinar resultados se llama 'divide y ____'.",
+              "answer": "venceras",
+              "explanation": "'Divide y vencerás' (divide and conquer) es la base de merge sort, quick sort y muchos algoritmos eficientes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "4. Diseño de Software",
+      "description": "POO, patrones de diseño, código limpio, testing.",
+      "lessons": [
+        {
+          "id": "s4l1",
+          "title": "Programación Orientada a Objetos (POO) — Clases y objetos",
+          "subtitle": "Modelar el mundo con datos y comportamiento juntos",
+          "theory": "<h3>¿Qué es una clase?</h3><p>Una clase es un molde para crear objetos: agrupa datos (atributos) y comportamiento (métodos) relacionados.</p><pre>class Perro:\n    def __init__(self, nombre, edad):\n        self.nombre = nombre\n        self.edad = edad\n\n    def ladrar(self):\n        return f\"{self.nombre} dice: ¡Guau!\"\n\nmi_perro = Perro(\"Rex\", 3)\nprint(mi_perro.ladrar())  # Rex dice: ¡Guau!</pre><h3>__init__ y self</h3><p><code>__init__</code> es el constructor: se ejecuta al crear el objeto. <code>self</code> se refiere a la instancia actual — es cómo el objeto accede a sus propios datos.</p><h3>¿Por qué usar POO?</h3><p>Agrupa datos y lógica relacionada en una sola unidad, facilitando organizar sistemas grandes y modelar entidades del mundo real (usuarios, productos, pedidos).</p>",
+          "exercises": [
+            {
+              "id": "s4l1e1",
+              "type": "multiple-choice",
+              "question": "¿Qué método especial se ejecuta automáticamente al crear un objeto?",
+              "options": ["__main__", "__init__", "__str__", "__new__"],
+              "answerIndex": 1,
+              "explanation": "__init__ es el constructor: Python lo llama automáticamente al instanciar la clase."
+            },
+            {
+              "id": "s4l1e2",
+              "type": "fill-blank",
+              "question": "La palabra ____ dentro de una clase hace referencia a la instancia actual del objeto.",
+              "answer": "self",
+              "explanation": "self es el primer parámetro de cada método de instancia; permite acceder a los atributos propios del objeto."
+            }
+          ]
+        },
+        {
+          "id": "s4l2",
+          "title": "Los 4 pilares de la POO",
+          "subtitle": "Encapsulamiento, herencia, polimorfismo, abstracción",
+          "theory": "<h3>Encapsulamiento</h3><p>Ocultar los detalles internos de un objeto y exponer solo lo necesario. En Python, un prefijo <code>_</code> indica 'uso interno' por convención.</p><h3>Herencia</h3><p>Una clase puede heredar atributos y métodos de otra, evitando repetir código.</p><pre>class Animal:\n    def __init__(self, nombre):\n        self.nombre = nombre\n    def hacer_sonido(self):\n        return \"...\"\n\nclass Gato(Animal):\n    def hacer_sonido(self):\n        return \"Miau\"</pre><h3>Polimorfismo</h3><p>Distintas clases responden al mismo método de forma diferente. En el ejemplo, <code>hacer_sonido()</code> se comporta distinto según la clase.</p><h3>Abstracción</h3><p>Exponer solo lo esencial de un objeto, ocultando la complejidad de su implementación interna.</p>",
+          "exercises": [
+            {
+              "id": "s4l2e1",
+              "type": "multiple-choice",
+              "question": "¿Cómo se llama el pilar de POO donde una clase hija reutiliza código de una clase padre?",
+              "options": ["Polimorfismo", "Encapsulamiento", "Herencia", "Abstracción"],
+              "answerIndex": 2,
+              "explanation": "La herencia permite que una clase (hija) obtenga atributos y métodos de otra (padre), evitando duplicar código."
+            },
+            {
+              "id": "s4l2e2",
+              "type": "fill-blank",
+              "question": "Cuando distintas clases responden de forma diferente al mismo método, eso se llama ____.",
+              "answer": "polimorfismo",
+              "explanation": "Polimorfismo significa 'muchas formas': el mismo nombre de método produce comportamientos distintos según la clase."
+            }
+          ]
+        },
+        {
+          "id": "s4l3",
+          "title": "Principios SOLID",
+          "subtitle": "Reglas para diseñar software mantenible",
+          "theory": "<h3>Las 5 letras de SOLID</h3><ul><li><strong>S — Single Responsibility:</strong> una clase debe tener una sola razón para cambiar (una sola responsabilidad).</li><li><strong>O — Open/Closed:</strong> el código debe estar abierto a extensión pero cerrado a modificación — agregas funcionalidad sin tocar código existente que ya funciona.</li><li><strong>L — Liskov Substitution:</strong> una clase hija debe poder sustituir a su clase padre sin romper el programa.</li><li><strong>I — Interface Segregation:</strong> mejor muchas interfaces pequeñas y específicas que una gigante y genérica.</li><li><strong>D — Dependency Inversion:</strong> depende de abstracciones, no de implementaciones concretas.</li></ul><p>Estos principios no son reglas absolutas, sino guías para evitar código frágil y difícil de modificar a medida que un proyecto crece.</p>",
+          "exercises": [
+            {
+              "id": "s4l3e1",
+              "type": "multiple-choice",
+              "question": "¿Qué principio SOLID dice que una clase debe tener una sola responsabilidad?",
+              "options": ["Open/Closed", "Single Responsibility", "Liskov Substitution", "Dependency Inversion"],
+              "answerIndex": 1,
+              "explanation": "Single Responsibility Principle (SRP): cada clase debe encargarse de una única cosa y tener una sola razón para cambiar."
+            },
+            {
+              "id": "s4l3e2",
+              "type": "fill-blank",
+              "question": "En la sigla SOLID, la letra O representa el principio Open/____.",
+              "answer": "closed",
+              "explanation": "Open/Closed: abierto a extensión, cerrado a modificación."
+            }
+          ]
+        },
+        {
+          "id": "s4l4",
+          "title": "Patrones de diseño esenciales",
+          "subtitle": "Singleton, Factory, Observer",
+          "theory": "<h3>¿Qué es un patrón de diseño?</h3><p>Una solución reutilizable y probada para un problema de diseño común — no código específico, sino una plantilla de estructura.</p><h3>Singleton</h3><p>Garantiza que una clase tenga una sola instancia en toda la aplicación (ej: una conexión a base de datos compartida).</p><h3>Factory</h3><p>Centraliza la creación de objetos, delegando la decisión de qué clase instanciar a una función/método dedicado, en vez de esparcir <code>new/ClaseX()</code> por todo el código.</p><pre>def crear_vehiculo(tipo):\n    if tipo == \"auto\":\n        return Auto()\n    elif tipo == \"moto\":\n        return Moto()</pre><h3>Observer</h3><p>Un objeto ('sujeto') notifica automáticamente a una lista de 'observadores' cuando su estado cambia — la base de sistemas de eventos y notificaciones.</p>",
+          "exercises": [
+            {
+              "id": "s4l4e1",
+              "type": "multiple-choice",
+              "question": "¿Qué patrón garantiza que solo exista una única instancia de una clase en toda la app?",
+              "options": ["Factory", "Observer", "Singleton", "Adapter"],
+              "answerIndex": 2,
+              "explanation": "El patrón Singleton restringe la instanciación de una clase a un único objeto compartido."
+            },
+            {
+              "id": "s4l4e2",
+              "type": "fill-blank",
+              "question": "El patrón ____ centraliza la lógica de creación de objetos en una función o método dedicado.",
+              "answer": "factory",
+              "explanation": "Factory desacopla el código que usa un objeto del código que decide qué clase concreta instanciar."
+            }
+          ]
+        },
+        {
+          "id": "s4l5",
+          "title": "Código limpio (Clean Code)",
+          "subtitle": "Escribir código que otros (y tu yo futuro) puedan entender",
+          "theory": "<h3>Principios básicos</h3><ul><li><strong>Nombres descriptivos:</strong> <code>calcular_total_con_impuestos()</code> es mejor que <code>calc()</code>.</li><li><strong>Funciones pequeñas:</strong> cada función debe hacer una sola cosa bien (relación directa con Single Responsibility).</li><li><strong>Evitar duplicación (DRY — Don't Repeat Yourself):</strong> si copias y pegas código dos veces, probablemente debería ser una función.</li><li><strong>Comentarios con propósito:</strong> el código debe explicarse solo mediante buenos nombres; los comentarios son para el 'por qué', no el 'qué'.</li><li><strong>Consistencia:</strong> seguir una guía de estilo (en Python, PEP 8) en todo el proyecto.</li></ul><p>Código limpio no es perfeccionismo — es una inversión: reduce el tiempo que tú u otros pasarán entendiendo y depurando el código después.</p>",
+          "exercises": [
+            {
+              "id": "s4l5e1",
+              "type": "multiple-choice",
+              "question": "¿Qué significa el principio DRY?",
+              "options": ["Do it Right Yourself", "Don't Repeat Yourself", "Design Rarely, Yield", "Data Retrieval Yield"],
+              "answerIndex": 1,
+              "explanation": "DRY = Don't Repeat Yourself — evita duplicar lógica; en su lugar, extráela a una función reutilizable."
+            },
+            {
+              "id": "s4l5e2",
+              "type": "fill-blank",
+              "question": "La guía de estilo oficial para escribir Python limpio y consistente se llama PEP ____.",
+              "answer": "8",
+              "explanation": "PEP 8 define convenciones de estilo: nombres, espaciado, longitud de línea, etc."
+            }
+          ]
+        },
+        {
+          "id": "s4l6",
+          "title": "Testing: pruebas unitarias",
+          "subtitle": "Confiar en que tu código funciona — y sigue funcionando",
+          "theory": "<h3>¿Por qué escribir pruebas?</h3><p>Una prueba automatizada verifica que una parte específica del código haga lo que debe. Sin pruebas, cada cambio es un salto de fe; con pruebas, sabes de inmediato si rompiste algo.</p><h3>Prueba unitaria con pytest</h3><pre># archivo: calculadora.py\ndef sumar(a, b):\n    return a + b\n\n# archivo: test_calculadora.py\nfrom calculadora import sumar\n\ndef test_sumar_positivos():\n    assert sumar(2, 3) == 5\n\ndef test_sumar_negativos():\n    assert sumar(-1, -1) == -2</pre><h3>Estructura AAA</h3><p>Arrange (preparar datos) → Act (ejecutar la función) → Assert (verificar el resultado). Esta estructura hace las pruebas legibles y consistentes.</p><h3>Cobertura no es todo</h3><p>Tener muchas pruebas no garantiza calidad — importa más probar casos límite (edge cases): valores negativos, vacíos, cero, muy grandes.</p>",
+          "exercises": [
+            {
+              "id": "s4l6e1",
+              "type": "multiple-choice",
+              "question": "¿Qué palabra clave de Python se usa dentro de una prueba para verificar que una condición es verdadera?",
+              "options": ["check", "verify", "assert", "test"],
+              "answerIndex": 2,
+              "explanation": "assert lanza un error si la condición es falsa, marcando la prueba como fallida."
+            },
+            {
+              "id": "s4l6e2",
+              "type": "fill-blank",
+              "question": "La estructura de prueba Arrange-Act-____ organiza: preparar datos, ejecutar, y verificar el resultado.",
+              "answer": "assert",
+              "explanation": "Arrange (preparar) - Act (ejecutar) - Assert (verificar) es un patrón estándar para escribir pruebas legibles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "5. Sistemas y Bases de Datos",
+      "description": "SQL, diseño relacional, conceptos de SO y redes.",
+      "lessons": [
+        {
+          "id": "s5l1",
+          "title": "Bases de datos relacionales — Conceptos básicos",
+          "subtitle": "Tablas, filas, columnas y claves",
+          "theory": "<h3>¿Qué es una base de datos relacional?</h3><p>Organiza datos en <strong>tablas</strong> (como hojas de cálculo) compuestas de <strong>filas</strong> (registros) y <strong>columnas</strong> (campos/atributos).</p><pre>Tabla: usuarios\n| id | nombre  | email             |\n|----|---------|-------------------|\n| 1  | Daniel  | daniel@mail.com   |\n| 2  | Maria   | maria@mail.com    |</pre><h3>Clave primaria (Primary Key)</h3><p>Un campo (o combinación de campos) que identifica de forma única cada fila. En el ejemplo, <code>id</code> es la clave primaria — nunca se repite.</p><h3>Clave foránea (Foreign Key)</h3><p>Un campo que referencia la clave primaria de otra tabla, creando una relación entre ambas — la base del modelo 'relacional'.</p><pre>Tabla: pedidos\n| id | usuario_id | producto  |\n|----|------------|-----------|\n| 1  | 1          | Laptop    |</pre><p><code>usuario_id</code> conecta cada pedido con su usuario correspondiente en la tabla usuarios.</p>",
+          "exercises": [
+            {
+              "id": "s5l1e1",
+              "type": "multiple-choice",
+              "question": "¿Qué identifica de forma única cada fila de una tabla?",
+              "options": ["Clave foránea", "Clave primaria", "Índice secundario", "Columna de texto"],
+              "answerIndex": 1,
+              "explanation": "La clave primaria (Primary Key) garantiza que cada fila sea identificable de forma única y no se repita."
+            },
+            {
+              "id": "s5l1e2",
+              "type": "fill-blank",
+              "question": "Un campo que referencia la clave primaria de otra tabla se llama clave ____.",
+              "answer": "foranea",
+              "explanation": "La clave foránea (Foreign Key) crea la relación entre dos tablas — el corazón del modelo relacional."
+            }
+          ]
+        },
+        {
+          "id": "s5l2",
+          "title": "SQL: consultas básicas (SELECT)",
+          "subtitle": "El lenguaje universal para hablar con bases de datos",
+          "theory": "<h3>La consulta más común: SELECT</h3><pre>SELECT nombre, email FROM usuarios;\n\nSELECT * FROM usuarios WHERE id = 1;\n\nSELECT * FROM usuarios\nWHERE nombre = 'Daniel'\nORDER BY id DESC;\n\nSELECT * FROM usuarios LIMIT 10;</pre><h3>Partes clave</h3><ul><li><code>SELECT</code>: qué columnas quieres ver (o <code>*</code> para todas)</li><li><code>FROM</code>: de qué tabla</li><li><code>WHERE</code>: filtro de condición</li><li><code>ORDER BY</code>: orden de resultados (ASC/DESC)</li><li><code>LIMIT</code>: cuántas filas devolver</li></ul><p>SQL (Structured Query Language) es prácticamente universal — funciona (con pequeñas variaciones) en PostgreSQL, MySQL, SQLite y SQL Server.</p>",
+          "exercises": [
+            {
+              "id": "s5l2e1",
+              "type": "multiple-choice",
+              "question": "¿Qué cláusula SQL se usa para filtrar filas según una condición?",
+              "options": ["ORDER BY", "SELECT", "WHERE", "LIMIT"],
+              "answerIndex": 2,
+              "explanation": "WHERE define la condición que deben cumplir las filas para ser incluidas en el resultado."
+            },
+            {
+              "id": "s5l2e2",
+              "type": "fill-blank",
+              "question": "La cláusula ____ BY se usa para ordenar los resultados de una consulta SQL.",
+              "answer": "order",
+              "explanation": "ORDER BY columna ASC/DESC ordena los resultados ascendente o descendentemente."
+            }
+          ]
+        },
+        {
+          "id": "s5l3",
+          "title": "SQL: JOINs — combinar tablas",
+          "subtitle": "Unir datos relacionados de varias tablas",
+          "theory": "<h3>¿Por qué usar JOIN?</h3><p>Los datos relacionados viven en tablas separadas (usuarios, pedidos). JOIN combina filas de ambas tablas según una relación (normalmente clave primaria = clave foránea).</p><h3>INNER JOIN</h3><p>Devuelve solo las filas donde hay coincidencia en ambas tablas.</p><pre>SELECT usuarios.nombre, pedidos.producto\nFROM usuarios\nINNER JOIN pedidos ON usuarios.id = pedidos.usuario_id;</pre><h3>LEFT JOIN</h3><p>Devuelve todas las filas de la tabla izquierda, aunque no haya coincidencia en la derecha (con NULL donde falte).</p><pre>SELECT usuarios.nombre, pedidos.producto\nFROM usuarios\nLEFT JOIN pedidos ON usuarios.id = pedidos.usuario_id;</pre><p>Esto muestra <strong>todos</strong> los usuarios, incluso los que no tienen pedidos.</p>",
+          "exercises": [
+            {
+              "id": "s5l3e1",
+              "type": "multiple-choice",
+              "question": "¿Qué tipo de JOIN devuelve solo las filas que coinciden en ambas tablas?",
+              "options": ["LEFT JOIN", "INNER JOIN", "FULL JOIN", "CROSS JOIN"],
+              "answerIndex": 1,
+              "explanation": "INNER JOIN solo incluye filas donde existe coincidencia en ambas tablas según la condición ON."
+            },
+            {
+              "id": "s5l3e2",
+              "type": "fill-blank",
+              "question": "____ JOIN devuelve todas las filas de la tabla izquierda, incluso sin coincidencia en la derecha.",
+              "answer": "left",
+              "explanation": "LEFT JOIN preserva todas las filas de la tabla izquierda, rellenando con NULL cuando no hay coincidencia."
+            }
+          ]
+        },
+        {
+          "id": "s5l4",
+          "title": "Normalización de bases de datos",
+          "subtitle": "Evitar datos duplicados e inconsistentes",
+          "theory": "<h3>¿Qué es la normalización?</h3><p>El proceso de organizar tablas para reducir la duplicación de datos y evitar inconsistencias.</p><h3>Problema sin normalizar</h3><pre>Tabla: pedidos (mal diseño)\n| id | cliente | email_cliente   | producto |\n|----|---------|-----------------|----------|\n| 1  | Daniel  | daniel@mail.com | Laptop   |\n| 2  | Daniel  | daniel@mail.com | Mouse    |</pre><p>El email de Daniel se repite — si cambia, hay que actualizarlo en múltiples filas, con riesgo de inconsistencia.</p><h3>Solución: separar en tablas</h3><pre>Tabla: clientes          Tabla: pedidos\n| id | nombre | email |    | id | cliente_id | producto |\n| 1  | Daniel | ...   |    | 1  | 1          | Laptop   |\n                            | 2  | 1          | Mouse    |</pre><p>Ahora el email vive en un solo lugar. Las 'formas normales' (1NF, 2NF, 3NF) son niveles progresivos de esta organización.</p>",
+          "exercises": [
+            {
+              "id": "s5l4e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál es el objetivo principal de normalizar una base de datos?",
+              "options": ["Hacer las consultas más lentas", "Reducir duplicación e inconsistencia de datos", "Eliminar las claves foráneas", "Combinar todas las tablas en una sola"],
+              "answerIndex": 1,
+              "explanation": "La normalización organiza los datos en tablas separadas para que cada dato viva en un solo lugar, evitando inconsistencias."
+            },
+            {
+              "id": "s5l4e2",
+              "type": "fill-blank",
+              "question": "Los niveles progresivos de normalización se llaman formas ____ (1NF, 2NF, 3NF).",
+              "answer": "normales",
+              "explanation": "Cada 'forma normal' añade una regla más estricta para reducir redundancia y anomalías."
+            }
+          ]
+        },
+        {
+          "id": "s5l5",
+          "title": "Fundamentos de Sistemas Operativos",
+          "subtitle": "Procesos, memoria y concurrencia",
+          "theory": "<h3>¿Qué hace un sistema operativo?</h3><p>Gestiona los recursos de hardware (CPU, memoria, disco) y los reparte entre los programas en ejecución.</p><h3>Procesos e hilos</h3><p>Un <strong>proceso</strong> es un programa en ejecución con su propia memoria aislada. Un <strong>hilo (thread)</strong> es una unidad de ejecución dentro de un proceso — varios hilos pueden compartir la misma memoria.</p><h3>Concurrencia vs Paralelismo</h3><p><strong>Concurrencia:</strong> manejar múltiples tareas alternando entre ellas (no necesariamente al mismo tiempo). <strong>Paralelismo:</strong> ejecutar múltiples tareas literalmente al mismo tiempo, usando múltiples núcleos de CPU.</p><h3>¿Por qué importa para un ingeniero?</h3><p>Entender esto explica por qué un servidor puede atender miles de solicitudes 'simultáneas', y por qué ciertos errores (condiciones de carrera) ocurren cuando varios hilos acceden al mismo dato sin coordinación.</p>",
+          "exercises": [
+            {
+              "id": "s5l5e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál es la diferencia clave entre un proceso y un hilo?",
+              "options": ["No hay diferencia", "Un proceso tiene memoria aislada; varios hilos de un proceso pueden compartir memoria", "Los hilos siempre son más lentos", "Los procesos no pueden ejecutar código"],
+              "answerIndex": 1,
+              "explanation": "Cada proceso tiene su propio espacio de memoria; los hilos dentro de un mismo proceso comparten esa memoria, lo que los hace más ligeros pero más propensos a conflictos de acceso."
+            },
+            {
+              "id": "s5l5e2",
+              "type": "fill-blank",
+              "question": "Ejecutar múltiples tareas literalmente al mismo tiempo usando varios núcleos de CPU se llama ____.",
+              "answer": "paralelismo",
+              "explanation": "El paralelismo requiere múltiples núcleos ejecutando simultáneamente, a diferencia de la concurrencia que puede alternar tareas en un solo núcleo."
+            }
+          ]
+        },
+        {
+          "id": "s5l6",
+          "title": "Fundamentos de Redes",
+          "subtitle": "Cómo viajan los datos entre computadoras",
+          "theory": "<h3>El modelo cliente-servidor</h3><p>Un <strong>cliente</strong> (tu navegador, tu app) solicita datos; un <strong>servidor</strong> los procesa y responde. La mayoría de internet funciona así.</p><h3>IP y puertos</h3><p>Cada dispositivo en una red tiene una <strong>dirección IP</strong> (como una dirección postal). Un <strong>puerto</strong> identifica qué servicio específico en esa máquina debe recibir los datos (ej: puerto 80 para HTTP, 443 para HTTPS).</p><h3>DNS</h3><p>Traduce nombres legibles (<code>google.com</code>) a direcciones IP (<code>142.250.x.x</code>) — es la 'guía telefónica' de internet.</p><h3>TCP vs UDP</h3><p><strong>TCP:</strong> garantiza que los datos lleguen completos y en orden (usado por HTTP, email). <strong>UDP:</strong> más rápido pero sin garantía de entrega (usado en videollamadas, streaming en vivo, donde la velocidad importa más que la perfección).</p>",
+          "exercises": [
+            {
+              "id": "s5l6e1",
+              "type": "multiple-choice",
+              "question": "¿Qué protocolo garantiza que los datos lleguen completos y en el orden correcto?",
+              "options": ["UDP", "TCP", "DNS", "HTTP"],
+              "answerIndex": 1,
+              "explanation": "TCP (Transmission Control Protocol) verifica la entrega y el orden de los datos, a costa de algo de velocidad."
+            },
+            {
+              "id": "s5l6e2",
+              "type": "fill-blank",
+              "question": "El sistema que traduce nombres de dominio como google.com a direcciones IP se llama ____.",
+              "answer": "dns",
+              "explanation": "DNS (Domain Name System) actúa como la 'guía telefónica' de internet, resolviendo nombres a direcciones IP."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "6. Web y Backend",
+      "description": "HTTP, APIs REST, backend simple, frontend básico.",
+      "lessons": [
+        {
+          "id": "s6l1",
+          "title": "El protocolo HTTP",
+          "subtitle": "Cómo se comunica un navegador con un servidor",
+          "theory": "<h3>Petición y respuesta</h3><p>HTTP (HyperText Transfer Protocol) es el lenguaje que usan clientes y servidores para comunicarse en la web. Cada interacción es una <strong>petición</strong> (request) del cliente y una <strong>respuesta</strong> (response) del servidor.</p><h3>Métodos HTTP</h3><ul><li><code>GET</code>: obtener datos (leer)</li><li><code>POST</code>: crear un nuevo recurso</li><li><code>PUT</code>: reemplazar un recurso existente completo</li><li><code>PATCH</code>: actualizar parcialmente un recurso</li><li><code>DELETE</code>: eliminar un recurso</li></ul><h3>Códigos de estado</h3><ul><li><code>200 OK</code>: éxito</li><li><code>201 Created</code>: recurso creado exitosamente</li><li><code>400 Bad Request</code>: la petición del cliente es inválida</li><li><code>401 Unauthorized</code>: falta autenticación</li><li><code>404 Not Found</code>: el recurso no existe</li><li><code>500 Internal Server Error</code>: falló el servidor</li></ul>",
+          "exercises": [
+            {
+              "id": "s6l1e1",
+              "type": "multiple-choice",
+              "question": "¿Qué método HTTP se usa típicamente para crear un nuevo recurso?",
+              "options": ["GET", "POST", "DELETE", "HEAD"],
+              "answerIndex": 1,
+              "explanation": "POST se usa convencionalmente para crear un nuevo recurso en el servidor."
+            },
+            {
+              "id": "s6l1e2",
+              "type": "fill-blank",
+              "question": "El código de estado HTTP ____ significa 'recurso no encontrado'.",
+              "answer": "404",
+              "explanation": "404 Not Found indica que el servidor no pudo encontrar el recurso solicitado en esa URL."
+            }
+          ]
+        },
+        {
+          "id": "s6l2",
+          "title": "APIs REST — Principios",
+          "subtitle": "Diseñar interfaces predecibles entre sistemas",
+          "theory": "<h3>¿Qué es una API REST?</h3><p>Una API (Application Programming Interface) es un contrato que permite a un sistema pedir datos o acciones a otro. REST (Representational State Transfer) es un estilo de diseño que usa URLs y métodos HTTP de forma predecible.</p><h3>Recursos como URLs</h3><pre>GET    /usuarios          # listar todos los usuarios\nGET    /usuarios/5        # obtener el usuario con id 5\nPOST   /usuarios          # crear un usuario nuevo\nPUT    /usuarios/5        # reemplazar el usuario 5\nDELETE /usuarios/5        # eliminar el usuario 5</pre><h3>Principios clave</h3><ul><li><strong>Sin estado (stateless):</strong> cada petición contiene toda la información necesaria; el servidor no 'recuerda' peticiones anteriores.</li><li><strong>Recursos, no acciones:</strong> las URLs representan sustantivos (/usuarios), no verbos (/crearUsuario).</li><li><strong>JSON como formato estándar</strong> para el cuerpo de peticiones y respuestas.</li></ul>",
+          "exercises": [
+            {
+              "id": "s6l2e1",
+              "type": "multiple-choice",
+              "question": "En una API REST bien diseñada, ¿cómo se debería representar la URL para eliminar el usuario con id 5?",
+              "options": ["POST /eliminarUsuario/5", "DELETE /usuarios/5", "GET /usuarios/borrar/5", "DELETE /accion?id=5"],
+              "answerIndex": 1,
+              "explanation": "REST usa el método HTTP (DELETE) para expresar la acción, y la URL representa el recurso (/usuarios/5), no el verbo."
+            },
+            {
+              "id": "s6l2e2",
+              "type": "fill-blank",
+              "question": "El principio REST donde cada petición debe contener toda la información necesaria (sin depender de peticiones previas) se llama ____.",
+              "answer": "stateless",
+              "explanation": "Stateless (sin estado) significa que el servidor no guarda contexto de peticiones anteriores entre llamadas."
+            }
+          ]
+        },
+        {
+          "id": "s6l3",
+          "title": "Construir un backend simple",
+          "subtitle": "De la petición a la respuesta, paso a paso",
+          "theory": "<h3>Anatomía de un backend</h3><p>Un servidor backend recibe peticiones HTTP, ejecuta lógica (a menudo consultando una base de datos) y devuelve una respuesta — normalmente en JSON.</p><h3>Ejemplo conceptual con Flask (Python)</h3><pre>from flask import Flask, jsonify\n\napp = Flask(__name__)\n\nusuarios = [{\"id\": 1, \"nombre\": \"Daniel\"}]\n\n@app.route(\"/usuarios\", methods=[\"GET\"])\ndef listar_usuarios():\n    return jsonify(usuarios)\n\n@app.route(\"/usuarios/&lt;int:id&gt;\", methods=[\"GET\"])\ndef obtener_usuario(id):\n    usuario = next((u for u in usuarios if u[\"id\"] == id), None)\n    if usuario is None:\n        return jsonify({\"error\": \"No encontrado\"}), 404\n    return jsonify(usuario)</pre><h3>Capas típicas de un backend</h3><ul><li><strong>Rutas/Controladores:</strong> reciben la petición HTTP</li><li><strong>Lógica de negocio:</strong> procesa y valida datos</li><li><strong>Capa de datos:</strong> lee/escribe en la base de datos</li></ul><p>Separar estas capas facilita probar y mantener el código a medida que el proyecto crece (relación directa con SOLID, visto en Etapa 4).</p>",
+          "exercises": [
+            {
+              "id": "s6l3e1",
+              "type": "multiple-choice",
+              "question": "En el ejemplo de Flask, ¿qué código de estado se devuelve si el usuario no existe?",
+              "options": ["200", "201", "404", "500"],
+              "answerIndex": 2,
+              "explanation": "El código devuelve jsonify({...}), 404 cuando no encuentra el usuario, indicando 'no encontrado'."
+            },
+            {
+              "id": "s6l3e2",
+              "type": "fill-blank",
+              "question": "Separar un backend en rutas, lógica de negocio y capa de ____ facilita el mantenimiento del código.",
+              "answer": "datos",
+              "explanation": "La capa de datos se encarga específicamente de leer/escribir en la base de datos, separada de la lógica de negocio."
+            }
+          ]
+        },
+        {
+          "id": "s6l4",
+          "title": "Autenticación y autorización",
+          "subtitle": "¿Quién eres? ¿Qué puedes hacer?",
+          "theory": "<h3>Autenticación vs Autorización</h3><p><strong>Autenticación:</strong> verificar quién eres (login con usuario/contraseña). <strong>Autorización:</strong> verificar qué tienes permitido hacer una vez autenticado (ej: solo un admin puede eliminar usuarios).</p><h3>Tokens (JWT)</h3><p>Tras iniciar sesión exitosamente, el servidor entrega un <strong>token</strong> (ej: JWT — JSON Web Token) que el cliente envía en cada petición futura para probar quién es, sin necesidad de reenviar la contraseña.</p><pre>GET /perfil\nAuthorization: Bearer eyJhbGciOiJIUzI1NiIs...</pre><h3>Buenas prácticas básicas</h3><ul><li>Nunca guardar contraseñas en texto plano — usar hash (ej: bcrypt)</li><li>Usar HTTPS siempre para proteger datos en tránsito</li><li>Expirar tokens después de cierto tiempo</li></ul>",
+          "exercises": [
+            {
+              "id": "s6l4e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál es la diferencia entre autenticación y autorización?",
+              "options": ["Son lo mismo", "Autenticación verifica quién eres; autorización verifica qué puedes hacer", "Autorización verifica quién eres; autenticación verifica qué puedes hacer", "Autenticación solo aplica a APIs REST"], 
+              "answerIndex": 1,
+              "explanation": "Autenticación = identidad ('¿quién eres?'). Autorización = permisos ('¿qué puedes hacer, ya que sabemos quién eres?')."
+            },
+            {
+              "id": "s6l4e2",
+              "type": "fill-blank",
+              "question": "Las contraseñas nunca deben guardarse en texto plano; se deben guardar como ____.",
+              "answer": "hash",
+              "explanation": "Un hash es una transformación irreversible de la contraseña — así, incluso si la base de datos es comprometida, las contraseñas reales no quedan expuestas."
+            }
+          ]
+        },
+        {
+          "id": "s6l5",
+          "title": "Fundamentos de Frontend",
+          "subtitle": "HTML, CSS y JavaScript trabajando juntos",
+          "theory": "<h3>Los tres pilares del frontend</h3><ul><li><strong>HTML:</strong> la estructura y contenido de la página (los 'huesos')</li><li><strong>CSS:</strong> la presentación visual — colores, tamaños, disposición (la 'piel')</li><li><strong>JavaScript:</strong> el comportamiento interactivo — responde a clics, actualiza contenido dinámicamente (los 'músculos')</li></ul><h3>Ejemplo mínimo</h3><pre>&lt;button id=\"btn\"&gt;Haz clic&lt;/button&gt;\n&lt;script&gt;\ndocument.getElementById(\"btn\").addEventListener(\"click\", () =&gt; {\n  alert(\"¡Hiciste clic!\");\n});\n&lt;/script&gt;</pre><h3>Conectar frontend con backend</h3><p>El frontend usa <code>fetch()</code> para hacer peticiones HTTP al backend y mostrar los datos recibidos.</p><pre>fetch(\"/usuarios\")\n  .then(res =&gt; res.json())\n  .then(data =&gt; console.log(data));</pre><p>Esto es exactamente lo que hace este mismo trainer al cargar <code>data/curriculum.json</code>.</p>",
+          "exercises": [
+            {
+              "id": "s6l5e1",
+              "type": "multiple-choice",
+              "question": "¿Cuál de los tres pilares del frontend se encarga del comportamiento interactivo?",
+              "options": ["HTML", "CSS", "JavaScript", "SQL"],
+              "answerIndex": 2,
+              "explanation": "JavaScript maneja la lógica e interactividad: responde a eventos como clics y actualiza el contenido dinámicamente."
+            },
+            {
+              "id": "s6l5e2",
+              "type": "fill-blank",
+              "question": "La función de JavaScript ____() se usa para hacer peticiones HTTP desde el navegador.",
+              "answer": "fetch",
+              "explanation": "fetch(url) inicia una petición HTTP y devuelve una promesa con la respuesta, comúnmente usada para consumir APIs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "7. Herramientas y Despliegue",
+      "description": "CI/CD, Docker, despliegue de un proyecto real.",
+      "lessons": []
+    },
+    {
+      "id": "s8",
+      "title": "8. Puentes de Especialización",
+      "description": "Introducción a Data Engineering, ML Engineering y AI Engineering.",
+      "lessons": []
+    }
+  ]
+}
